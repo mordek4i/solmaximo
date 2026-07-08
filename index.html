@@ -1,0 +1,2088 @@
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Joy Energia Solar | Geração Solar Fotovoltaica</title>
+<meta content="Joy Energia Solar — Projetamos e instalamos sistemas fotovoltaicos inteligentes de alta performance." name="description"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- Iconify for Solar icons -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--gold: #FFC700;
+--gold-light: #FFE054;
+--gold-dark: #D49B00;
+--black: #060A13;
+--black-light: #0B111E;
+--black-medium: #111827;
+--white: #FAFAF9;
+--white-dim: #E8E6E1;
+--gray: #8B95A5;
+--gray-light: #A5B4FC;
+--cyan: #00D2FF;
+--cyan-glow: rgba(0, 210, 255, 0.15);
+--serif: 'Playfair Display', Georgia, serif;
+--sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+--display: 'Bebas Neue', Impact, sans-serif;
+--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+html {
+scroll-behavior: smooth;
+overflow-x: hidden;
+scrollbar-width: thin;
+scrollbar-color: var(--gold) var(--black);
+}
+body {
+font-family: var(--sans);
+background: var(--black);
+color: var(--white);
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+/* ========== NAVIGATION ========== */
+.nav {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;
+padding: 1.5rem 3rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+transition: all 0.4s var(--ease-out-quart);
+}
+.nav.scrolled {
+padding: 1rem 3rem;
+background: rgba(10, 10, 10, 0.95);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(200, 169, 126, 0.1);
+}
+.nav-logo {
+font-family: var(--display);
+font-size: 1.8rem;
+letter-spacing: 0.15em;
+color: var(--white);
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+.nav-logo .logo-ampersand {
+color: var(--gold);
+font-family: var(--serif);
+font-style: italic;
+font-size: 1.4rem;
+}
+.nav-links {
+display: flex;
+align-items: center;
+gap: 2.5rem;
+list-style: none;
+}
+.nav-links a {
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--gray-light);
+transition: color 0.3s ease;
+position: relative;
+}
+.nav-links a::after {
+content: '';
+position: absolute;
+bottom: -4px;
+left: 0;
+width: 0;
+height: 1px;
+background: var(--gold);
+transition: width 0.3s var(--ease-out-expo);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+padding: 0.75rem 1.75rem;
+border: 1px solid var(--gold);
+color: var(--gold);
+transition: all 0.4s ease;
+}
+.nav-cta:hover {
+background: var(--gold);
+color: var(--black);
+}
+.nav-hamburger {
+display: none;
+flex-direction: column;
+gap: 6px;
+cursor: pointer;
+z-index: 1001;
+}
+.nav-hamburger span {
+display: block;
+width: 28px;
+height: 1px;
+background: var(--white);
+transition: all 0.3s ease;
+}
+.nav-hamburger.active span:nth-child(1) {
+transform: rotate(45deg) translate(5px, 5px);
+}
+.nav-hamburger.active span:nth-child(2) { opacity: 0; }
+.nav-hamburger.active span:nth-child(3) {
+transform: rotate(-45deg) translate(5px, -5px);
+}
+/* Mobile nav overlay */
+.mobile-nav {
+position: fixed;
+inset: 0;
+background: var(--black);
+z-index: 999;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 2rem;
+opacity: 0;
+visibility: hidden;
+transition: all 0.5s var(--ease-out-expo);
+}
+.mobile-nav.active {
+opacity: 1;
+visibility: visible;
+}
+.mobile-nav a {
+font-family: var(--display);
+font-size: 2.5rem;
+letter-spacing: 0.15em;
+color: var(--white-dim);
+transition: color 0.3s ease;
+}
+.mobile-nav a:hover { color: var(--gold); }
+/* ========== HERO SECTION ========== */
+.hero {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+position: relative;
+overflow: hidden;
+}
+.hero-content {
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 8rem 5rem 5rem;
+position: relative;
+z-index: 2;
+}
+.hero-tag {
+display: inline-flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 2.5rem;
+opacity: 0;
+transform: translateY(30px);
+animation: fadeUp 0.8s var(--ease-out-expo) 0.8s forwards;
+}
+.hero-tag-line {
+width: 40px;
+height: 1px;
+background: var(--gold);
+}
+.hero-tag-text {
+font-size: 0.7rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(--gold);
+}
+.hero-title {
+font-family: var(--display);
+font-size: clamp(3.5rem, 7vw, 7rem);
+line-height: 0.95;
+letter-spacing: 0.04em;
+color: var(--white);
+margin-bottom: 2rem;
+}
+.hero-title span {
+display: block;
+opacity: 0;
+transform: translateY(60px);
+}
+.hero-title span:nth-child(1) { animation: fadeUp 1s var(--ease-out-expo) 1s forwards; }
+.hero-title span:nth-child(2) { animation: fadeUp 1s var(--ease-out-expo) 1.15s forwards; }
+.hero-title span:nth-child(3) { animation: fadeUp 1s var(--ease-out-expo) 1.3s forwards; }
+.hero-title .title-stroke {
+-webkit-text-stroke: 1.5px var(--white);
+color: transparent;
+}
+.hero-title .title-gold {
+color: var(--gold);
+font-family: var(--serif);
+font-style: italic;
+font-size: 0.65em;
+font-weight: 400;
+}
+.hero-desc {
+font-size: 1rem;
+line-height: 1.8;
+color: var(--gray-light);
+max-width: 420px;
+margin-bottom: 3rem;
+opacity: 0;
+transform: translateY(30px);
+animation: fadeUp 0.8s var(--ease-out-expo) 1.5s forwards;
+}
+.hero-actions {
+display: flex;
+align-items: center;
+gap: 2rem;
+opacity: 0;
+transform: translateY(30px);
+animation: fadeUp 0.8s var(--ease-out-expo) 1.7s forwards;
+}
+.btn-primary {
+display: inline-flex;
+align-items: center;
+gap: 1rem;
+background: var(--gold);
+color: var(--black);
+padding: 1.1rem 2.5rem;
+font-size: 0.7rem;
+font-weight: 600;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+transition: all 0.4s var(--ease-out-expo);
+position: relative;
+overflow: hidden;
+}
+.btn-primary::before {
+content: '';
+position: absolute;
+inset: 0;
+background: var(--gold-dark);
+transform: translateX(-101%);
+transition: transform 0.4s var(--ease-out-expo);
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span, .btn-primary iconify-icon { position: relative; z-index: 1; }
+.btn-outline {
+display: inline-flex;
+align-items: center;
+gap: 0.75rem;
+font-size: 0.75rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--white-dim);
+transition: color 0.3s ease;
+}
+.btn-outline:hover { color: var(--gold); }
+.btn-outline iconify-icon {
+font-size: 1.2rem;
+transition: transform 0.3s ease;
+}
+.btn-outline:hover iconify-icon { transform: translateX(4px); }
+.hero-image {
+position: relative;
+overflow: hidden;
+}
+.hero-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+scale: 1.1;
+animation: heroImgReveal 1.8s var(--ease-out-expo) 0.5s forwards;
+opacity: 0;
+}
+@keyframes heroImgReveal {
+from { opacity: 0; scale: 1.2; }
+to { opacity: 1; scale: 1.05; }
+}
+.hero-image::after {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(to right, var(--black) 0%, transparent 30%),
+linear-gradient(to top, var(--black) 0%, transparent 20%);
+pointer-events: none;
+}
+/* ========== MARQUEE ========== */
+.marquee-section {
+padding: 2rem 0;
+border-top: 1px solid rgba(200, 169, 126, 0.1);
+border-bottom: 1px solid rgba(200, 169, 126, 0.1);
+overflow: hidden;
+}
+.marquee-track {
+display: flex;
+animation: marqueeScroll 30s linear infinite;
+width: max-content;
+}
+.marquee-item {
+display: flex;
+align-items: center;
+gap: 2.5rem;
+padding: 0 2.5rem;
+white-space: nowrap;
+}
+.marquee-item span {
+font-family: var(--display);
+font-size: 1.3rem;
+letter-spacing: 0.2em;
+color: var(--gray);
+text-transform: uppercase;
+}
+.marquee-item .dot {
+width: 4px;
+height: 4px;
+background: var(--gold);
+border-radius: 50%;
+flex-shrink: 0;
+}
+@keyframes marqueeScroll {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+/* ========== ABOUT / STORY SECTION ========== */
+.about {
+padding: 10rem 5rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 5rem;
+align-items: center;
+}
+.about-images {
+position: relative;
+height: 600px;
+}
+.about-img-main {
+width: 70%;
+height: 85%;
+object-fit: cover;
+position: relative;
+z-index: 2;
+filter: grayscale(30%);
+transition: filter 0.6s ease;
+}
+.about-img-main:hover { filter: grayscale(0%); }
+.about-img-secondary {
+position: absolute;
+right: 0;
+bottom: 0;
+width: 55%;
+height: 55%;
+object-fit: cover;
+z-index: 3;
+border: 5px solid var(--black);
+filter: grayscale(30%);
+transition: filter 0.6s ease;
+}
+.about-img-secondary:hover { filter: grayscale(0%); }
+.about-accent {
+position: absolute;
+top: -2rem;
+right: 3rem;
+font-family: var(--display);
+font-size: 10rem;
+line-height: 1;
+color: rgba(200, 169, 126, 0.06);
+z-index: 1;
+user-select: none;
+}
+.about-content { padding-left: 2rem; }
+.section-tag {
+display: inline-flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1.5rem;
+}
+.section-tag-line {
+width: 30px;
+height: 1px;
+background: var(--gold);
+}
+.section-tag-text {
+font-size: 0.65rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(--gold);
+}
+.section-title {
+font-family: var(--display);
+font-size: clamp(2.5rem, 4vw, 4rem);
+letter-spacing: 0.05em;
+line-height: 1.05;
+margin-bottom: 2rem;
+}
+.section-title .italic {
+font-family: var(--serif);
+font-style: italic;
+font-weight: 400;
+color: var(--gold);
+}
+.about-text {
+font-size: 0.95rem;
+line-height: 1.9;
+color: var(--gray-light);
+margin-bottom: 2.5rem;
+}
+.about-stats {
+display: flex;
+gap: 3rem;
+padding-top: 2.5rem;
+border-top: 1px solid rgba(200, 169, 126, 0.15);
+}
+.stat-number {
+font-family: var(--display);
+font-size: 2.8rem;
+color: var(--gold);
+letter-spacing: 0.03em;
+}
+.stat-label {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--gray);
+margin-top: 0.25rem;
+}
+/* ========== SERVICES SECTION ========== */
+.services {
+padding: 8rem 5rem 10rem;
+position: relative;
+}
+.services-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+margin-bottom: 5rem;
+}
+.services-header .section-title { margin-bottom: 0; }
+.services-header-right {
+text-align: right;
+max-width: 350px;
+}
+.services-header-right p {
+font-size: 0.9rem;
+line-height: 1.8;
+color: var(--gray-light);
+}
+.services-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1px;
+background: rgba(200, 169, 126, 0.1);
+}
+.service-card {
+background: var(--black);
+padding: 3rem 2rem;
+position: relative;
+overflow: hidden;
+transition: all 0.5s var(--ease-out-expo);
+cursor: pointer;
+group: true;
+}
+.service-card::before {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(200, 169, 126, 0.08) 0%, transparent 50%);
+opacity: 0;
+transition: opacity 0.5s ease;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { transform: translateY(-5px); }
+.service-icon {
+font-size: 2.2rem;
+color: var(--gold);
+margin-bottom: 2rem;
+transition: transform 0.4s var(--ease-out-expo);
+}
+.service-card:hover .service-icon { transform: scale(1.1); }
+.service-name {
+font-family: var(--display);
+font-size: 1.4rem;
+letter-spacing: 0.1em;
+margin-bottom: 0.75rem;
+}
+.service-desc {
+font-size: 0.85rem;
+line-height: 1.7;
+color: var(--gray);
+margin-bottom: 2rem;
+}
+.service-price-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 1.5rem;
+border-top: 1px solid rgba(200, 169, 126, 0.1);
+}
+.service-price {
+font-family: var(--display);
+font-size: 1.6rem;
+color: var(--gold);
+}
+.service-duration {
+font-size: 0.7rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--gray);
+}
+.service-arrow {
+position: absolute;
+top: 2rem;
+right: 2rem;
+font-size: 1.2rem;
+color: var(--gold);
+opacity: 0;
+transform: translate(-10px, 10px);
+transition: all 0.4s var(--ease-out-expo);
+}
+.service-card:hover .service-arrow {
+opacity: 1;
+transform: translate(0, 0);
+}
+/* ========== GALLERY SECTION ========== */
+.gallery {
+padding: 0 5rem 10rem;
+}
+.gallery-header {
+text-align: center;
+margin-bottom: 5rem;
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(12, 1fr);
+grid-template-rows: auto auto;
+gap: 1.5rem;
+}
+.gallery-item {
+overflow: hidden;
+position: relative;
+cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: 1 / 5; grid-row: 1; }
+.gallery-item:nth-child(2) { grid-column: 5 / 9; grid-row: 1; }
+.gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1; }
+.gallery-item:nth-child(4) { grid-column: 1 / 7; grid-row: 2; }
+.gallery-item:nth-child(5) { grid-column: 7 / 13; grid-row: 2; }
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+aspect-ratio: 4/3;
+filter: grayscale(40%);
+transition: all 0.6s var(--ease-out-expo);
+}
+.gallery-item:hover img {
+filter: grayscale(0%);
+scale: 1.05;
+}
+.gallery-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(10, 10, 10, 0.8) 0%, transparent 60%);
+display: flex;
+align-items: flex-end;
+padding: 2rem;
+opacity: 0;
+transition: opacity 0.4s ease;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay-text {
+font-family: var(--display);
+font-size: 1.1rem;
+letter-spacing: 0.15em;
+}
+/* ========== TEAM SECTION ========== */
+.team {
+padding: 8rem 5rem 10rem;
+background: var(--black-light);
+}
+.team-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+margin-bottom: 5rem;
+}
+.team-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2rem;
+}
+.team-card {
+position: relative;
+overflow: hidden;
+cursor: pointer;
+}
+.team-card-img {
+aspect-ratio: 3/4;
+overflow: hidden;
+}
+.team-card-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: grayscale(50%);
+transition: all 0.6s var(--ease-out-expo);
+}
+.team-card:hover .team-card-img img {
+filter: grayscale(0%);
+scale: 1.05;
+}
+.team-card-info {
+padding: 1.5rem 0;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+}
+.team-card-name {
+font-family: var(--display);
+font-size: 1.3rem;
+letter-spacing: 0.1em;
+}
+.team-card-role {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--gold);
+margin-top: 0.3rem;
+}
+.team-card-socials {
+display: flex;
+gap: 0.75rem;
+}
+.team-card-socials a {
+font-size: 1.1rem;
+color: var(--gray);
+transition: color 0.3s ease;
+}
+.team-card-socials a:hover { color: var(--gold); }
+/* ========== TESTIMONIALS ========== */
+.testimonials {
+padding: 10rem 5rem;
+position: relative;
+overflow: hidden;
+}
+.testimonial-bg-text {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-family: var(--display);
+font-size: 20vw;
+color: rgba(200, 169, 126, 0.03);
+white-space: nowrap;
+pointer-events: none;
+user-select: none;
+}
+.testimonials-header {
+text-align: center;
+margin-bottom: 5rem;
+position: relative;
+z-index: 2;
+}
+.testimonial-slider {
+max-width: 800px;
+margin: 0 auto;
+text-align: center;
+position: relative;
+z-index: 2;
+}
+.testimonial-item {
+display: none;
+animation: fadeIn 0.6s ease;
+}
+.testimonial-item.active { display: block; }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.testimonial-stars {
+display: flex;
+justify-content: center;
+gap: 0.3rem;
+margin-bottom: 2rem;
+}
+.testimonial-stars iconify-icon {
+font-size: 1.1rem;
+color: var(--gold);
+}
+.testimonial-quote {
+font-family: var(--serif);
+font-size: 1.5rem;
+line-height: 1.8;
+color: var(--white-dim);
+font-style: italic;
+margin-bottom: 2.5rem;
+}
+.testimonial-author-name {
+font-family: var(--display);
+font-size: 1.1rem;
+letter-spacing: 0.15em;
+}
+.testimonial-author-title {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--gold);
+margin-top: 0.3rem;
+}
+.testimonial-nav {
+display: flex;
+justify-content: center;
+gap: 0.75rem;
+margin-top: 3rem;
+}
+.testimonial-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+border: 1px solid var(--gold);
+background: transparent;
+cursor: pointer;
+transition: all 0.3s ease;
+padding: 0;
+}
+.testimonial-dot.active {
+background: var(--gold);
+transform: scale(1.2);
+}
+/* ========== BOOKING CTA ========== */
+.booking {
+padding: 10rem 5rem;
+position: relative;
+overflow: hidden;
+}
+.booking-inner {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 4rem;
+align-items: center;
+position: relative;
+z-index: 2;
+}
+.booking-image {
+position: relative;
+height: 550px;
+overflow: hidden;
+}
+.booking-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: grayscale(20%);
+}
+.booking-image::after {
+content: '';
+position: absolute;
+inset: 0;
+border: 1px solid var(--gold);
+transform: translate(20px, 20px);
+pointer-events: none;
+}
+.booking-form-wrapper {
+padding-left: 2rem;
+}
+.booking-form {
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+margin-top: 2.5rem;
+}
+.form-group {
+position: relative;
+}
+.form-group label {
+display: block;
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(--gray-light);
+margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select {
+width: 100%;
+padding: 1rem 0;
+background: transparent;
+border: none;
+border-bottom: 1px solid rgba(200, 169, 126, 0.2);
+color: var(--white);
+font-family: var(--sans);
+font-size: 0.95rem;
+outline: none;
+transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus {
+border-bottom-color: var(--gold);
+}
+.form-group input::placeholder {
+color: var(--gray);
+}
+.form-group select {
+-webkit-appearance: none;
+cursor: pointer;
+}
+.form-group select option {
+background: var(--black);
+color: var(--white);
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5rem;
+}
+.btn-submit {
+margin-top: 1rem;
+width: 100%;
+padding: 1.2rem;
+background: var(--gold);
+color: var(--black);
+font-size: 0.75rem;
+font-weight: 600;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+transition: all 0.4s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+}
+.btn-submit:hover { background: var(--gold-dark); }
+/* ========== INSTAGRAM SECTION ========== */
+.instagram {
+padding: 5rem 0;
+}
+.instagram-header {
+text-align: center;
+margin-bottom: 3rem;
+}
+.instagram-handle {
+font-family: var(--sans);
+font-size: 0.8rem;
+letter-spacing: 0.2em;
+color: var(--gold);
+margin-top: 0.75rem;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+}
+.instagram-grid {
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+gap: 3px;
+}
+.instagram-item {
+aspect-ratio: 1;
+overflow: hidden;
+position: relative;
+cursor: pointer;
+}
+.instagram-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: all 0.5s ease;
+filter: grayscale(30%);
+}
+.instagram-item:hover img {
+scale: 1.1;
+filter: grayscale(0%);
+}
+.instagram-item::after {
+content: '';
+position: absolute;
+inset: 0;
+background: rgba(200, 169, 126, 0.2);
+opacity: 0;
+transition: opacity 0.3s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.instagram-item:hover::after { opacity: 1; }
+/* ========== FOOTER ========== */
+.footer {
+padding: 5rem 5rem 2rem;
+border-top: 1px solid rgba(200, 169, 126, 0.1);
+}
+.footer-top {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr 1.5fr;
+gap: 3rem;
+margin-bottom: 4rem;
+}
+.footer-brand-name {
+font-family: var(--display);
+font-size: 2rem;
+letter-spacing: 0.1em;
+margin-bottom: 1.5rem;
+}
+.footer-brand-name .gold { color: var(--gold); }
+.footer-brand-desc {
+font-size: 0.85rem;
+line-height: 1.8;
+color: var(--gray);
+max-width: 300px;
+margin-bottom: 2rem;
+}
+.footer-socials {
+display: flex;
+gap: 1rem;
+}
+.footer-socials a {
+width: 40px;
+height: 40px;
+border: 1px solid rgba(200, 169, 126, 0.2);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.1rem;
+color: var(--gray-light);
+transition: all 0.3s ease;
+}
+.footer-socials a:hover {
+border-color: var(--gold);
+color: var(--gold);
+background: rgba(200, 169, 126, 0.05);
+}
+.footer-col-title {
+font-family: var(--display);
+font-size: 1rem;
+letter-spacing: 0.15em;
+margin-bottom: 1.5rem;
+color: var(--white);
+}
+.footer-col ul {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 0.75rem;
+}
+.footer-col ul a {
+font-size: 0.85rem;
+color: var(--gray);
+transition: color 0.3s ease;
+}
+.footer-col ul a:hover { color: var(--gold); }
+.footer-contact-item {
+display: flex;
+align-items: flex-start;
+gap: 1rem;
+margin-bottom: 1.25rem;
+}
+.footer-contact-item iconify-icon {
+font-size: 1.1rem;
+color: var(--gold);
+margin-top: 0.2rem;
+flex-shrink: 0;
+}
+.footer-contact-item p {
+font-size: 0.85rem;
+line-height: 1.6;
+color: var(--gray);
+}
+.footer-bottom {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 2rem;
+border-top: 1px solid rgba(200, 169, 126, 0.1);
+}
+.footer-bottom p {
+font-size: 0.75rem;
+color: var(--gray);
+letter-spacing: 0.1em;
+}
+.footer-bottom-links {
+display: flex;
+gap: 2rem;
+}
+.footer-bottom-links a {
+font-size: 0.75rem;
+color: var(--gray);
+letter-spacing: 0.1em;
+transition: color 0.3s ease;
+}
+.footer-bottom-links a:hover { color: var(--gold); }
+/* ========== SCROLL REVEAL ========== */
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.8s var(--ease-out-expo);
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(40px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* ========== PARALLAX GOLD LINES ========== */
+.gold-line-decor {
+position: absolute;
+width: 1px;
+background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+opacity: 0.1;
+pointer-events: none;
+}
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+.services-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+@media (max-width: 1024px) {
+.hero {
+grid-template-columns: 1fr;
+min-height: auto;
+}
+.hero-content {
+padding: 8rem 3rem 4rem;
+min-height: 70vh;
+justify-content: flex-end;
+}
+.hero-image {
+height: 60vh;
+}
+.about {
+grid-template-columns: 1fr;
+padding: 6rem 3rem;
+gap: 3rem;
+}
+.about-images { height: 450px; }
+.services {
+padding: 6rem 3rem;
+}
+.services-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 1.5rem;
+}
+.services-header-right { text-align: left; max-width: 100%; }
+.gallery { padding: 0 3rem 6rem; }
+.gallery-grid {
+grid-template-columns: 1fr 1fr;
+grid-template-rows: auto;
+}
+.gallery-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+.gallery-item:nth-child(2) { grid-column: 2; grid-row: 1; }
+.gallery-item:nth-child(3) { grid-column: 1; grid-row: 2; }
+.gallery-item:nth-child(4) { grid-column: 2; grid-row: 2; }
+.gallery-item:nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
+.gallery-item:nth-child(5) img { aspect-ratio: 21/9; }
+.team { padding: 6rem 3rem; }
+.team-grid { grid-template-columns: repeat(2, 1fr); }
+.team-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 1.5rem;
+}
+.testimonials { padding: 6rem 3rem; }
+.booking { padding: 6rem 3rem; }
+.booking-inner { grid-template-columns: 1fr; }
+.booking-image { height: 400px; }
+.booking-image::after { transform: translate(15px, 15px); }
+.booking-form-wrapper { padding-left: 0; }
+.footer { padding: 4rem 3rem 2rem; }
+.footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.nav { padding: 1.25rem 2rem; }
+.nav.scrolled { padding: 1rem 2rem; }
+.testimonial-bg-text { font-size: 25vw; }
+}
+@media (max-width: 768px) {
+.nav-links, .nav-cta { display: none; }
+.nav-hamburger { display: flex; }
+.hero-content {
+padding: 7rem 1.5rem 3rem;
+min-height: 60vh;
+}
+.hero-image { height: 50vh; }
+.hero-actions { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+.hero-desc { max-width: 100%; }
+.about { padding: 4rem 1.5rem; }
+.about-images {
+height: auto;
+display: flex;
+flex-direction: column;
+gap: 1rem;
+}
+.about-img-main {
+width: 100%;
+height: 300px;
+}
+.about-img-secondary {
+position: relative;
+right: auto;
+bottom: auto;
+width: 100%;
+height: 220px;
+border: none;
+}
+.about-accent { display: none; }
+.about-stats { flex-direction: row; gap: 1.5rem; flex-wrap: wrap; }
+.about-content { padding-left: 0; }
+.services { padding: 4rem 1.5rem; }
+.services-grid { grid-template-columns: 1fr; }
+.service-card { padding: 2.5rem 1.5rem; }
+.service-arrow { opacity: 1; transform: translate(0, 0); }
+.gallery { padding: 0 1.5rem 4rem; }
+.gallery-header { margin-bottom: 3rem; }
+.gallery-grid { grid-template-columns: 1fr; gap: 1rem; }
+.gallery-item:nth-child(n) { grid-column: 1; grid-row: auto; }
+.gallery-item:nth-child(5) img { aspect-ratio: 4/3; }
+.gallery-overlay { opacity: 1; }
+.team { padding: 4rem 1.5rem; }
+.team-header { margin-bottom: 3rem; }
+.team-grid { grid-template-columns: 1fr; max-width: 500px; }
+.team-card-img img { filter: grayscale(0%); }
+.testimonials { padding: 4rem 1.5rem; }
+.testimonial-quote { font-size: 1.15rem; line-height: 1.7; }
+.testimonial-bg-text { font-size: 30vw; }
+.booking { padding: 4rem 1.5rem; }
+.booking-image { height: 280px; }
+.booking-image::after { transform: translate(10px, 10px); }
+.form-row { grid-template-columns: 1fr; }
+.instagram-grid { grid-template-columns: repeat(3, 1fr); }
+.footer { padding: 3rem 1.5rem 1.5rem; }
+.footer-top { grid-template-columns: 1fr; gap: 2rem; }
+.footer-brand-desc { max-width: 100%; }
+.footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+.footer-bottom-links { justify-content: center; }
+.marquee-item span { font-size: 1rem; }
+.mobile-nav a { font-size: 2rem; }
+.section-title { font-size: clamp(2rem, 6vw, 3rem); }
+.btn-primary { padding: 1rem 2rem; font-size: 0.65rem; }
+}
+@media (max-width: 480px) {
+.hero-title { font-size: clamp(2.2rem, 10vw, 2.8rem); }
+.hero-content { padding: 6rem 1.25rem 2.5rem; }
+.hero-tag-text { font-size: 0.6rem; letter-spacing: 0.25em; }
+.hero-desc { font-size: 0.9rem; }
+.section-title { font-size: 1.8rem; }
+.section-tag-text { font-size: 0.6rem; }
+.about { padding: 3rem 1.25rem; }
+.about-img-main { height: 250px; }
+.about-img-secondary { height: 180px; }
+.about-text { font-size: 0.9rem; }
+.about-stats { gap: 1rem; }
+.stat-number { font-size: 2.2rem; }
+.stat-label { font-size: 0.6rem; }
+.services { padding: 3rem 1.25rem; }
+.services-header { margin-bottom: 3rem; }
+.gallery { padding: 0 1.25rem 3rem; }
+.team { padding: 3rem 1.25rem; }
+.testimonials { padding: 3rem 1.25rem; }
+.testimonial-quote { font-size: 1rem; }
+.testimonial-stars iconify-icon { font-size: 0.9rem; }
+.booking { padding: 3rem 1.25rem; }
+.booking-image { height: 220px; }
+.booking-image::after { display: none; }
+.form-group label { font-size: 0.6rem; }
+.form-group input,
+.form-group select { font-size: 0.85rem; padding: 0.85rem 0; }
+.btn-submit { padding: 1rem; font-size: 0.65rem; }
+.instagram-grid { grid-template-columns: repeat(2, 1fr); }
+.instagram-header { margin-bottom: 2rem; }
+.footer { padding: 2.5rem 1.25rem 1.5rem; }
+.footer-brand-name { font-size: 1.6rem; }
+.footer-col-title { font-size: 0.9rem; }
+.footer-bottom p { font-size: 0.65rem; }
+.footer-bottom-links a { font-size: 0.65rem; }
+.footer-bottom-links { gap: 1rem; }
+.marquee-item span { font-size: 0.85rem; letter-spacing: 0.15em; }
+.marquee-item { gap: 1.5rem; padding: 0 1.5rem; }
+.nav-logo { font-size: 1.4rem; }
+.mobile-nav a { font-size: 1.6rem; }
+}
+@media (max-width: 360px) {
+.hero-title { font-size: 2rem; }
+.hero-content { padding: 5.5rem 1rem 2rem; }
+.hero-desc { font-size: 0.85rem; }
+.section-title { font-size: 1.6rem; }
+.about { padding: 2.5rem 1rem; }
+.about-img-main { height: 200px; }
+.about-img-secondary { height: 150px; }
+.about-stats { flex-direction: column; gap: 1rem; }
+.services { padding: 2.5rem 1rem; }
+.service-card { padding: 2rem 1.25rem; }
+.service-name { font-size: 1.2rem; }
+.service-desc { font-size: 0.8rem; }
+.service-price { font-size: 1.3rem; }
+.gallery { padding: 0 1rem 2.5rem; }
+.team { padding: 2.5rem 1rem; }
+.testimonials { padding: 2.5rem 1rem; }
+.testimonial-quote { font-size: 0.9rem; }
+.booking { padding: 2.5rem 1rem; }
+.booking-image { height: 180px; }
+.instagram-grid { grid-template-columns: repeat(2, 1fr); }
+.footer { padding: 2rem 1rem 1rem; }
+.nav { padding: 1rem; }
+.nav.scrolled { padding: 0.75rem 1rem; }
+.nav-logo { font-size: 1.2rem; }
+}
+/* ========== SMOOTH SCROLL BAR ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ========== SOLAR SAVINGS SIMULATOR ========== */
+.simulator-container {
+    background: rgba(0, 210, 255, 0.03);
+    border: 1px solid rgba(0, 210, 255, 0.15);
+    padding: 2.5rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.simulator-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.simulator-title-row iconify-icon {
+    font-size: 1.8rem;
+    color: var(--gold);
+}
+.simulator-title {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+}
+.simulator-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.simulator-control label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    display: flex;
+    justify-content: space-between;
+}
+.simulator-control label span {
+    color: var(--cyan);
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: var(--display);
+    letter-spacing: 0.05em;
+}
+.simulator-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+.simulator-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 199, 0, 0.5);
+    transition: transform 0.1s ease;
+}
+.simulator-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+.simulator-results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+.simulator-result-box {
+    background: rgba(10, 14, 23, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.25rem;
+    border-radius: 4px;
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+.simulator-result-box:hover {
+    border-color: rgba(0, 210, 255, 0.2);
+}
+.simulator-result-value {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    color: var(--cyan);
+    margin-bottom: 0.25rem;
+}
+.simulator-result-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="nav" id="nav">
+<a class="nav-logo" href="#" style="font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <iconify-icon icon="solar:sun-bold-duotone" style="color: var(--gold); font-size: 1.8rem;"></iconify-icon>
+            Joy <span style="font-size: 0.75rem; color: var(--cyan); border: 1px solid var(--cyan); padding: 0.1rem 0.4rem; border-radius: 4px; letter-spacing: 0.05em; font-family: var(--sans); font-weight: 600;">ENERGIA</span>
+        </a>
+<ul class="nav-links">
+<li><a href="#about">Sobre Nós</a></li>
+<li><a href="#services">Soluções</a></li>
+<li><a href="#simulator">Simulador</a></li>
+<li><a href="#gallery">Projetos</a></li>
+<li><a href="#team">Especialistas</a></li>
+</ul>
+<a class="nav-cta" href="#simulator">Simular Economia</a>
+<div class="nav-hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</nav>
+<!-- Mobile Navigation -->
+<div class="mobile-nav" id="mobileNav">
+<a href="#about" onclick="closeMobileNav()">Sobre Nós</a>
+<a href="#services" onclick="closeMobileNav()">Soluções</a>
+<a href="#simulator" onclick="closeMobileNav()">Simulador de Economia</a>
+<a href="#gallery" onclick="closeMobileNav()">Projetos Realizados</a>
+<a href="#team" onclick="closeMobileNav()">Nossa Equipe</a>
+<a href="#booking" onclick="closeMobileNav()">Solicitar Orçamento</a>
+</div>
+<!-- Hero Section -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-tag">
+<span class="hero-tag-line"></span>
+<span class="hero-tag-text">Tecnologia Solar Fotovoltaica Premium</span>
+</div>
+<h1 class="hero-title">
+<span>SUA PRÓPRIA</span>
+<span>GERAÇÃO DE</span>
+<span class="title-stroke">ENERGIA</span>
+</h1>
+<p class="hero-desc">
+                Reduza sua conta de luz em até 95% e conquiste a independência energética. A Joy projeta e instala sistemas de energia solar fotovoltaica de alta performance para residências e empresas.
+            </p>
+<div class="hero-actions">
+<a class="btn-primary" href="#simulator">
+<span>Simular Economia</span>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+<a class="btn-outline" href="#services">
+<span>Nossas Soluções</span>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+</div>
+</div>
+<div class="hero-image">
+<img alt="Instalação de painéis solares residenciais" loading="eager" src="assets/solar-hero.jpg"/>
+</div>
+</section>
+<!-- Marquee -->
+<div class="marquee-section">
+<div class="marquee-track">
+<div class="marquee-item">
+<span>Economia de até 95%</span><div class="dot"></div>
+<span>Garantia de 25 anos</span><div class="dot"></div>
+<span>Zero Carbono</span><div class="dot"></div>
+<span>Tecnologia Alemã</span><div class="dot"></div>
+<span>Valorização Imobiliária</span><div class="dot"></div>
+<span>Sustentabilidade</span><div class="dot"></div>
+<span>Retorno do Investimento</span><div class="dot"></div>
+<span>Independência Energética</span><div class="dot"></div>
+</div>
+<div class="marquee-item">
+<span>Economia de até 95%</span><div class="dot"></div>
+<span>Garantia de 25 anos</span><div class="dot"></div>
+<span>Zero Carbono</span><div class="dot"></div>
+<span>Tecnologia Alemã</span><div class="dot"></div>
+<span>Valorização Imobiliária</span><div class="dot"></div>
+<span>Sustentabilidade</span><div class="dot"></div>
+<span>Retorno do Investimento</span><div class="dot"></div>
+<span>Independência Energética</span><div class="dot"></div>
+</div>
+</div>
+</div>
+<!-- About Section -->
+<section class="about" id="about">
+<div class="about-images reveal">
+<img alt="Instalação solar sobre telhado residencial" class="about-img-main" src="assets/solar-about-1.jpg"/>
+<img alt="Técnico conferindo inversores solares fotovoltaicos" class="about-img-secondary" src="assets/solar-about-2.jpg"/>
+<div class="about-accent">JE</div>
+</div>
+<div class="about-content">
+<div class="section-tag reveal">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">Quem Somos</span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">
+                TECNOLOGIA SOLAR.<br/>Um <span class="italic">Investimento.</span>
+</h2>
+<p class="about-text reveal reveal-delay-2">
+                Fundada em 2021 com foco em engenharia renovável, a Joy nasceu da missão de democratizar a energia limpa de alto desempenho. Desenvolvemos soluções completas de engenharia fotovoltaica e controle de custos de energia.
+            </p>
+<p class="about-text reveal reveal-delay-3">
+                Utilizando painéis de tecnologia Tier 1 com 25 anos de garantia e inversores inteligentes de alta conversão, entregamos sistemas que convertem luz solar em economia garantida e sustentabilidade duradoura.
+            </p>
+<div class="about-stats reveal reveal-delay-4">
+<div class="">
+<div class="stat-number">5+</div>
+<div class="stat-label">Anos de Engenharia</div>
+</div>
+<div>
+<div class="stat-number">850+</div>
+<div class="stat-label">Projetos Entregues</div>
+</div>
+<div>
+<div class="stat-number">95%</div>
+<div class="stat-label">Redução na Conta</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="services" id="services">
+<div class="services-header">
+<div>
+<div class="section-tag reveal">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">O Que Oferecemos</span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">
+                    NOSSAS <span class="italic">Soluções</span><br/>INTELIGENTES
+                </h2>
+</div>
+<div class="services-header-right reveal reveal-delay-2">
+<p>Projetamos sistemas de alta performance para garantir a máxima geração de energia com o menor tempo de retorno sobre o investimento.</p>
+</div>
+</div>
+<div class="services-grid">
+<div class="service-card reveal">
+<iconify-icon class="service-icon" icon="solar:home-2-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">RESIDENCIAL PREMIUM</h3>
+<p class="service-desc">Sistemas solares sob medida para residências e condomínios de alto padrão, maximizando sua economia mensal.</p>
+<div class="service-price-row">
+<span class="service-price">Sob Consulta</span>
+<span class="service-duration">Residencial</span>
+</div>
+</div>
+<div class="service-card reveal reveal-delay-1">
+<iconify-icon class="service-icon" icon="solar:shop-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">COMERCIAL & INDUSTRIAL</h3>
+<p class="service-desc">Redução drástica nos custos fixos de energia de médias e grandes empresas com alto consumo de eletricidade.</p>
+<div class="service-price-row">
+<span class="service-price">Sob Consulta</span>
+<span class="service-duration">Empresas</span>
+</div>
+</div>
+<div class="service-card reveal reveal-delay-2">
+<iconify-icon class="service-icon" icon="solar:sun-fog-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">FAZENDAS SOLARES</h3>
+<p class="service-desc">Geração de energia limpa focada em agronegócios, sistemas de irrigação automática e cooperativas rurais.</p>
+<div class="service-price-row">
+<span class="service-price">Sob Consulta</span>
+<span class="service-duration">Agro</span>
+</div>
+</div>
+<div class="service-card reveal reveal-delay-3">
+<iconify-icon class="service-icon" icon="solar:bolt-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">CARREGADORES VEICULARES</h3>
+<p class="service-desc">Instalação de estações de recarga rápida e inteligente para carros elétricos (EV) integradas à sua própria usina.</p>
+<div class="service-price-row">
+<span class="service-price">Sob Consulta</span>
+<span class="service-duration">EV Charger</span>
+</div>
+</div>
+<div class="service-card reveal">
+<iconify-icon class="service-icon" icon="solar:accumulator-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">BATERIAS & BACKUP</h3>
+<p class="service-desc">Armazenamento inteligente off-grid para manter seu comércio ou residência alimentado mesmo durante apagões.</p>
+<div class="service-price-row">
+<span class="service-price">Sob Consulta</span>
+<span class="service-duration">Off-Grid</span>
+</div>
+</div>
+<div class="service-card reveal reveal-delay-1">
+<iconify-icon class="service-icon" icon="solar:document-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">PROJETO & HOMOLOGAÇÃO</h3>
+<p class="service-desc">Assessoria burocrática, cálculo estrutural, engenharia técnica dedicada e ligação rápida junto à concessionária.</p>
+<div class="service-price-row">
+<span class="service-price">Incluso</span>
+<span class="service-duration">Assessoria</span>
+</div>
+</div>
+<div class="service-card reveal reveal-delay-2">
+<iconify-icon class="service-icon" icon="solar:display-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">MONITORAMENTO 24H</h3>
+<p class="service-desc">Acompanhamento e suporte da produção fotovoltaica do seu sistema em tempo real por aplicativo móvel.</p>
+<div class="service-price-row">
+<span class="service-price">Incluso</span>
+<span class="service-duration">Suporte</span>
+</div>
+</div>
+<div class="service-card reveal reveal-delay-3">
+<iconify-icon class="service-icon" icon="solar:settings-bold"></iconify-icon>
+<iconify-icon class="service-arrow" icon="solar:arrow-right-up-linear"></iconify-icon>
+<h3 class="service-name">MANUTENÇÃO PREVENTIVA</h3>
+<p class="service-desc">Limpeza técnica periódica dos módulos e testes térmicos para garantir o máximo de rendimento anual.</p>
+<div class="service-price-row">
+<span class="service-price">Sob Consulta</span>
+<span class="service-duration">Inspeção</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="gallery" id="gallery">
+<div class="gallery-header">
+<div class="section-tag reveal" style="justify-content: center;">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">Projetos Executados</span>
+<span class="section-tag-line"></span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">A ENERGIA EM <span class="italic">Movimento</span></h2>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item reveal">
+<img alt="Instalação Solar Residencial de Alto Padrão" src="assets/project-residential-1.jpg"/>
+<div class="gallery-overlay">
+<span class="gallery-overlay-text">SISTEMA RESIDENCIAL - RJ</span>
+</div>
+</div>
+<div class="gallery-item reveal reveal-delay-1">
+<img alt="Usina Fotovoltaica Comercial" src="assets/project-commercial-1.jpg"/>
+<div class="gallery-overlay">
+<span class="gallery-overlay-text">USINA COMERCIAL - JARDIM IMPERIAL</span>
+</div>
+</div>
+<div class="gallery-item reveal reveal-delay-2">
+<img alt="Painéis Solares Industriais de Grande Escala" src="assets/project-industrial-1.jpg"/>
+<div class="gallery-overlay">
+<span class="gallery-overlay-text">USINA INDUSTRIAL - RIO DE JANEIRO</span>
+</div>
+</div>
+<div class="gallery-item reveal reveal-delay-1">
+<img alt="Banco de baterias backup inteligente solar" src="assets/project-battery.jpg"/>
+<div class="gallery-overlay">
+<span class="gallery-overlay-text">SISTEMA BACKUP DE BATERIAS</span>
+</div>
+</div>
+<div class="gallery-item reveal reveal-delay-2">
+<img alt="Carregador rápido de carro elétrico alimentado por energia solar" src="assets/project-car-charge.jpg"/>
+<div class="gallery-overlay">
+<span class="gallery-overlay-text">CARREGADOR EV INTEGRADO</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="team" id="team">
+<div class="team-header">
+<div>
+<div class="section-tag reveal">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">A Equipe</span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">NOSSOS <span class="italic">Mestres</span><br/>ENGENHEIROS & TECNICOS</h2>
+</div>
+</div>
+<div class="team-grid">
+<div class="team-card reveal">
+<div class="team-card-img">
+<img alt="Carlos Henrique Almeida" class="object-cover bg-center" src="assets/team-1.jpg"/>
+</div>
+<div class="team-card-info">
+<div>
+<div class="team-card-name">CARLOS ALMEIDA</div>
+<div class="team-card-role">Fundador &amp; CEO</div>
+</div>
+<div class="team-card-socials">
+<a href="#"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon></a>
+</div>
+</div>
+</div>
+<div class="team-card reveal reveal-delay-1">
+<div class="team-card-img">
+<img alt="Rafael Costa" class="object-cover bg-center" src="assets/team-2.jpg"/>
+</div>
+<div class="team-card-info">
+<div>
+<div class="team-card-name">RAFAEL COSTA</div>
+<div class="team-card-role">Engenheiro Eletricista Chefe</div>
+</div>
+<div class="team-card-socials">
+<a href="#"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon></a>
+</div>
+</div>
+</div>
+<div class="team-card reveal reveal-delay-2">
+<div class="team-card-img">
+<img alt="Diego Martins" class="object-cover bg-center" src="assets/team-3.jpg"/>
+</div>
+<div class="team-card-info">
+<div>
+<div class="team-card-name">DIEGO MARTINS</div>
+<div class="team-card-role">Gerente de Projetos Solar</div>
+</div>
+<div class="team-card-socials">
+<a href="#"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon></a>
+</div>
+</div>
+</div>
+<div class="team-card reveal reveal-delay-3">
+<div class="team-card-img">
+<img alt="Lucas Ferreira" class="object-cover bg-center" src="assets/team-4.jpg"/>
+</div>
+<div class="team-card-info">
+<div>
+<div class="team-card-name">LUCAS FERREIRA</div>
+<div class="team-card-role">Líder de Instalação Técnica</div>
+</div>
+<div class="team-card-socials">
+<a href="#"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon></a>
+</div>
+</div>
+</div>
+<div class="team-card reveal reveal-delay-4">
+<div class="team-card-img">
+<img alt="Matheus Silva" class="object-cover bg-center" src="assets/team-5.jpg"/>
+</div>
+<div class="team-card-info">
+<div>
+<div class="team-card-name">MATHEUS SILVA</div>
+<div class="team-card-role">Consultor Comercial Premium</div>
+</div>
+<div class="team-card-socials">
+<a href="#"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="testimonials" id="testimonials">
+<div class="testimonial-bg-text">ECONOMIA</div>
+<div class="testimonials-header">
+<div class="section-tag reveal" style="justify-content: center;">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">Depoimentos</span>
+<span class="section-tag-line"></span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">O QUE NOSSOS <span class="italic">Clientes</span> DIZEM</h2>
+</div>
+<div class="testimonial-slider">
+<div class="testimonial-item active">
+<div class="testimonial-stars">
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+</div>
+<p class="testimonial-quote">"A Joy não é apenas uma empresa de energia solar — é uma parceira na economia doméstica. Desde a instalação dos painéis fotovoltaicos residenciais, nossa conta de luz caiu de R$1.200 para a taxa mínima."</p>
+<div class="testimonial-author-name">FELIPE ALMEIDA</div>
+<div class="testimonial-author-title">Cliente desde 2021</div>
+</div>
+<div class="testimonial-item">
+<div class="testimonial-stars">
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+</div>
+<p class="testimonial-quote">"Instalamos 45 kWp na nossa empresa de logística e o payback estimado de 3 anos já está se confirmando. A independência de não depender das flutuações das tarifas elétricas vale cada centavo. A melhor decisão que tomamos."</p>
+<div class="testimonial-author-name">GUSTAVO PEREIRA</div>
+<div class="testimonial-author-title">Cliente desde 2022</div>
+</div>
+<div class="testimonial-item">
+<div class="testimonial-stars">
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+<iconify-icon icon="solar:star-bold"></iconify-icon>
+</div>
+<p class="testimonial-quote">"Fizemos a homologação da nossa fazenda solar e a assessoria da Joy foi fantástica. Do projeto técnico ao primeiro kWh gerado, o profissionalismo do Diego e equipe foi impecável. Recomendo muito!"</p>
+<div class="testimonial-author-name">ANDRE RIBEIRO</div>
+<div class="testimonial-author-title">Cliente desde 2023</div>
+</div>
+</div>
+<div class="testimonial-nav" id="testimonialNav">
+<button class="testimonial-dot active" data-index="0"></button>
+<button class="testimonial-dot" data-index="1"></button>
+<button class="testimonial-dot" data-index="2"></button>
+</div>
+</section>
+<!-- Booking / Simulator Section -->
+<section class="booking" id="simulator">
+<div class="booking-inner">
+<div class="simulator-container reveal">
+<div class="simulator-title-row">
+<iconify-icon icon="solar:sun-bold-duotone"></iconify-icon>
+<h2 class="simulator-title">SIMULADOR SOLAR</h2>
+</div>
+<div class="simulator-control">
+<label>Valor da Conta de Luz <span id="billVal">R$ 600</span></label>
+<input class="simulator-slider" id="billSlider" max="5000" min="150" step="50" type="range" value="600"/>
+</div>
+<div class="simulator-results-grid">
+<div class="simulator-result-box">
+<div class="simulator-result-value" id="saveVal">R$ 570</div>
+<div class="simulator-result-label">Economia Mensal</div>
+</div>
+<div class="simulator-result-box">
+<div class="simulator-result-value" id="sizeVal">5.0 kWp</div>
+<div class="simulator-result-label">Potência Recomendada</div>
+</div>
+<div class="simulator-result-box">
+<div class="simulator-result-value" id="investVal">R$ 17.100</div>
+<div class="simulator-result-label">Investimento Estimado</div>
+</div>
+<div class="simulator-result-box">
+<div class="simulator-result-value" id="paybackVal">3.5 Anos</div>
+<div class="simulator-result-label">Retorno Estimado</div>
+</div>
+</div>
+</div>
+<div class="booking-form-wrapper" id="booking">
+<div class="section-tag reveal">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">Orçamento Grátis</span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">SOLICITE SEU <span class="italic">Estudo</span></h2>
+<form class="booking-form reveal reveal-delay-2" onsubmit="event.preventDefault();">
+<div class="form-row">
+<div class="form-group">
+<label>Nome</label>
+<input placeholder="João" type="text"/>
+</div>
+<div class="form-group">
+<label>Sobrenome</label>
+<input placeholder="Silva" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Email</label>
+<input placeholder="contato@joyenergia.com.br" type="email"/>
+</div>
+<div class="form-group">
+<label>Telefone / WhatsApp</label>
+<input placeholder="(12) 98888-4422" type="tel"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Valor da Conta Estimado</label>
+<input id="formBill" readonly="" type="text" value="R$ 600"/>
+</div>
+<div class="form-group">
+<label>Tipo de Telhado</label>
+<select>
+<option value="">Selecione o tipo...</option>
+<option value="ceramic">Cerâmico / Telha de Barro</option>
+<option value="metal">Metálico / Zinco</option>
+<option value="fibro">Fibrocimento / Ondulada</option>
+<option value="laje">Laje de Concreto</option>
+<option value="solo">Instalação no Solo</option>
+</select>
+</div>
+</div>
+<button class="btn-submit" type="submit">
+<span>Solicitar Estudo Técnico</span>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Instagram Section -->
+<section class="instagram">
+<div class="instagram-header">
+<div class="section-tag reveal" style="justify-content: center;">
+<span class="section-tag-line"></span>
+<span class="section-tag-text">Nos Siga</span>
+<span class="section-tag-line"></span>
+</div>
+<h2 class="section-title reveal reveal-delay-1">NO <span class="italic">Instagram</span></h2>
+<a class="instagram-handle reveal reveal-delay-2" href="#">
+<iconify-icon icon="solar:camera-bold"></iconify-icon>
+                @joyenergia
+            </a>
+</div>
+<div class="instagram-grid">
+<div class="instagram-item">
+<img alt="Post do Instagram - Sistema Solar" loading="lazy" src="assets/insta-1.jpg"/>
+</div>
+<div class="instagram-item">
+<img alt="Post do Instagram - Placas Fotovoltaicas" loading="lazy" src="assets/insta-2.jpg"/>
+</div>
+<div class="instagram-item">
+<img alt="Post do Instagram - Instalação Residencial" loading="lazy" src="assets/insta-3.jpg"/>
+</div>
+<div class="instagram-item">
+<img alt="Post do Instagram - Carregador Veicular EV" loading="lazy" src="assets/insta-4.jpg"/>
+</div>
+<div class="instagram-item">
+<img alt="Post do Instagram - Engenheiro de Campo" loading="lazy" src="assets/insta-5.jpg"/>
+</div>
+<div class="instagram-item">
+<img alt="Post do Instagram - Sistema Comercial" loading="lazy" src="assets/insta-6.jpg"/>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-top">
+<div>
+<div class="footer-brand-name" style="font-size: 1.6rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;">
+            <iconify-icon icon="solar:sun-bold-duotone" style="color: var(--gold);"></iconify-icon>
+            Joy
+        </div>
+<p class="footer-brand-desc">Onde a tradição encontra a excelência no estilo. Experiências premium de energia solar fotovoltaica para residências e indústrias desde 2021.</p>
+<div class="footer-socials">
+<a href="#"><iconify-icon icon="solar:camera-bold"></iconify-icon></a>
+<a href="#"><iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon></a>
+<a href="#"><iconify-icon icon="solar:share-bold"></iconify-icon></a>
+<a href="#"><iconify-icon icon="solar:play-bold"></iconify-icon></a>
+</div>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">LINKS RÁPIDOS</div>
+<ul>
+<li><a href="#about">Sobre Nós</a></li>
+<li><a href="#services">Soluções</a></li>
+<li><a href="#gallery">Projetos</a></li>
+<li><a href="#team">Nossa Equipe</a></li>
+<li><a href="#simulator">Simulador</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">SOLUÇÕES</div>
+<ul>
+<li><a href="#services">Residencial Premium</a></li>
+<li><a href="#services">Comercial & Industrial</a></li>
+<li><a href="#services">Fazendas Solares</a></li>
+<li><a href="#services">Carregadores EV</a></li>
+<li><a href="#services">Baterias & Backup</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">FALE CONOSCO</div>
+<div class="footer-contact-item">
+<iconify-icon icon="solar:map-point-bold"></iconify-icon>
+<p>R. Anselmo José David Filho, 57<br/>Borda da Mata, Caçapava - SP, 12284-730</p>
+</div>
+<div class="footer-contact-item">
+<iconify-icon icon="solar:phone-bold"></iconify-icon>
+<p>(12) 3555-8844<br/>Whats: (12) 98888-4422</p>
+</div>
+<div class="footer-contact-item">
+<iconify-icon icon="solar:clock-circle-bold"></iconify-icon>
+<p>Seg: 9h - 19h | Ter a Qui: 9h - 20h<br/>Sex: 9h - 21h | Sáb: 8h - 18h<br/>Dom: Fechado</p>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>2026 Joy Energia Solar. Todos os direitos reservados.</p>
+<div class="footer-bottom-links">
+<a href="#">Política de Privacidade</a>
+<a href="#">Termos de Serviço</a>
+</div>
+</div>
+</footer>
+<script>
+        // ========== NAVIGATION SCROLL ==========
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            if (currentScroll > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ========== MOBILE NAVIGATION ==========
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        });
+
+        function closeMobileNav() {
+            hamburger.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ========== SCROLL REVEAL ==========
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ========== TESTIMONIAL SLIDER ==========
+        const testimonialItems = document.querySelectorAll('.testimonial-item');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        let currentTestimonial = 0;
+        let testimonialInterval;
+
+        function showTestimonial(index) {
+            testimonialItems.forEach(item => item.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+            testimonialItems[index].classList.add('active');
+            testimonialDots[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        testimonialDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showTestimonial(parseInt(dot.dataset.index));
+                clearInterval(testimonialInterval);
+                startTestimonialAutoplay();
+            });
+        });
+
+        function startTestimonialAutoplay() {
+            testimonialInterval = setInterval(() => {
+                showTestimonial((currentTestimonial + 1) % testimonialItems.length);
+            }, 5000);
+        }
+
+        startTestimonialAutoplay();
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ========== PARALLAX ON HERO IMAGE ==========
+        const heroImg = document.querySelector('.hero-image img');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (heroImg && scrolled < window.innerHeight) {
+                heroImg.style.transform = `scale(1.05) translateY(${scrolled * 0.15}px)`;
+            }
+        });
+
+        // ========== COUNTER ANIMATION ==========
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const text = el.textContent;
+                    const match = text.match(/(\d+)/);
+                    if (match) {
+                        const target = parseInt(match[0]);
+                        const suffix = text.replace(match[0], '');
+                        let current = 0;
+                        const increment = target / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            el.textContent = Math.floor(current) + suffix;
+                        }, 25);
+                    }
+                    statsObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => statsObserver.observe(el));
+
+        // ========== SOLAR SAVINGS SIMULATOR CALCULATION ==========
+        const billSlider = document.getElementById('billSlider');
+        const billValEl = document.getElementById('billVal');
+        const saveValEl = document.getElementById('saveVal');
+        const sizeValEl = document.getElementById('sizeVal');
+        const investValEl = document.getElementById('investVal');
+        const paybackValEl = document.getElementById('paybackVal');
+
+        function updateSimulator() {
+            if (!billSlider) return;
+            const bill = parseInt(billSlider.value);
+            billValEl.textContent = 'R$ ' + bill;
+            
+            const monthlySavings = Math.round(bill * 0.95);
+            saveValEl.textContent = 'R$ ' + monthlySavings;
+            
+            const systemSize = (bill * 0.0083).toFixed(1);
+            sizeValEl.textContent = systemSize + ' kWp';
+            
+            const investment = Math.round(bill * 28.5);
+            investValEl.textContent = 'R$ ' + investment.toLocaleString('pt-BR');
+            
+            const payback = (investment / (monthlySavings * 12)).toFixed(1);
+            paybackValEl.textContent = payback + ' Anos';
+
+            // Auto-fill the form average bill input if it exists
+            const formBillInput = document.getElementById('formBill');
+            if (formBillInput) {
+                formBillInput.value = 'R$ ' + bill;
+            }
+        }
+
+        if (billSlider) {
+            billSlider.addEventListener('input', updateSimulator);
+            updateSimulator();
+        }
+    </script>
+</body></html>
